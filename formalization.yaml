@@ -1,0 +1,123 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Dense graphs with every edge in a triangle need no large book (Erdős Problem 80, part i)"
+  description: >-
+    A formal proof that no c in (0, 1/2) has f_c(n) > n^ε for some ε > 0 and
+    all large n, where f_c(n) is the largest book size forced on every graph
+    with n vertices, at least c n² edges and every edge in a triangle, stated
+    as erdos_80.parts.i in google-deepmind/formal-conjectures. The proof
+    follows the construction of Fox and Loh (2012) with Alon's blow-up.
+  authors:
+    - "nyapicom"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "nyapicom"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C35"]
+
+sources:
+  - title: "On a problem of Erdős and Rothschild on edges in triangles"
+    authors:
+      - "Jacob Fox"
+      - "Po-Shen Loh"
+    type: "article"
+    location: "Combinatorica 32 (2012), 619-628; arXiv:1106.0290"
+    relationship: "formalizes"
+    note: >-
+      The construction is that of Section 3 with the blow-up of Remark 2
+      (attributed there to Alon): two blown-up copies of [r]^d and the vectors of
+      {0,…,2r−1}^d, which contain their sums, joined along pairs whose squared distance is near its mean. The
+      Hoeffding bound is replaced by an exact second-moment count, the ball
+      volume by a generating-function count of lattice points, and the
+      midpoint by the sum. Only the negation of the formal statement is
+      proved (c = 1/12, a fixed alphabet for each ε), not the paper's bound
+      n^{O(1/log log n)}.
+    author_endorsement: "not-contacted"
+  - title: "Erdős Problem #80"
+    type: "web page"
+    location: "https://www.erdosproblems.com/80"
+    relationship: "background"
+  - title: "formal-conjectures: Erdős Problem 80 (erdos_80.parts.i)"
+    type: "formalization"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/80.lean"
+    relationship: "background"
+    note: >-
+      Source of the formal statement. Its Erdos80.bookNumber,
+      Erdos80.EveryEdgeInTriangle, Erdos80.Admissible, Erdos80.f and
+      SimpleGraph.trianglesContaining (from
+      FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Clique.lean) are
+      repeated verbatim in Challenge.lean.
+    license: "Apache-2.0"
+
+status:
+  scope: >-
+    The advertised statement is proved in full, as stated in Challenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5 (claude-opus-5-5)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude Code CLI with the Aquifer MCP server (search over stored Lean
+        results, elaboration of files against Lean 4 v4.36.0 + Mathlib, final
+        compile and axiom audit); the proof was split into sections each
+        filled by a subagent, with the parent session planning and checking.
+      cost:
+        wall_time: "one working day (2026-12-11), plus packaging"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: >-
+        The human maintainer set the working method and the target-selection
+        rule and gave no mathematical guidance. Following the rule (the next
+        research-solved statement of formal-conjectures' Erdős problems with
+        no linked formal proof), the agent chose the target, read the paper,
+        planned the proof, wrote all Lean code and checked it.
+  spend_usd: "subscription-based"
+  notes: >-
+    Produced while dogfooding Aquifer, a store of Lean-verified results for AI
+    provers. The second-moment identity and the lattice-point count were kept
+    as reusable entries there; this repository depends on Mathlib only. Basis for the
+    human author credit: nyapicom designed and directs Aquifer, the tool the
+    agent used, designed and directed the working method under which the
+    proof was produced (target-selection rule, the plan / subagent / check
+    loop, verification and review before submission), and decided to submit
+    the result. nyapicom did not plan the proof or write the Lean code; the
+    proof planning, all Lean code and its checking are the agent's.
+
+fidelity:
+  divergences: >-
+    None known in the statement, which matches formal-conjectures.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The statement was checked against formal-conjectures in Lean: copies of
+    the definitions of Challenge.lean, elaborated next to formal-conjectures'
+    Erdős 80 file, equal SimpleGraph.trianglesContaining, Erdos80.bookNumber,
+    Erdos80.EveryEdgeInTriangle, Erdos80.Admissible and Erdos80.f by rfl, and
+    the advertised statement is equivalent to erdos_80.parts.i (by rewriting
+    with the equality for f). No human mathematical review of the proof has
+    been done; Lean's kernel checks it.
+
+alignment:
+  namespace: "Erdos80Books"
+  statements:
+    - source: "Fox–Loh 2012, Theorem 1.1 with Remark 2: f_c(n) is not at least n^ε for any fixed ε > 0"
+      lean: "Erdos80Books.erdos_80_parts_i"
+      module: "Challenge"
+      status: "proved"
+      note: "Same statement as erdos_80.parts.i in formal-conjectures."
+
+acknowledgements: >-
+  Mathlib; google-deepmind/formal-conjectures for the statement;
+  PalomarTemplate for the repository layout and checks.
