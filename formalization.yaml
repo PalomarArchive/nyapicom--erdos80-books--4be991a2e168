@@ -121,7 +121,7 @@ review:
 alignment:
   namespace: "Erdos80Books"
   statements:
-    - source: "Fox–Loh 2012, Theorem 1.1 with Remark 2: at c = 1/12, for every ε > 0, f_c(n) ≤ n^ε for arbitrarily large n"
+    - source: "Erdős Problem 80(i), using the construction in Fox–Loh 2012, Theorem 1.1 and Remark 2"
       lean: "Erdos80Books.erdos_80_parts_i"
       module: "Challenge"
       status: "proved"
