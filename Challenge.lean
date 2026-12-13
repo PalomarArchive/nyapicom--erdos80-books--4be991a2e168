@@ -9,7 +9,8 @@ public import Mathlib.Order.Filter.AtTopBot.Basic
 
 Let `f c n` be the largest book size (the number of triangles sharing an edge) forced on every
 graph with `n` vertices, at least `c n²` edges, and every edge in a triangle. The statement
-says that no `c ∈ (0, 1/2)` has `f c n > n ^ ε` for some `ε > 0` and all large `n`
+says that there is a density `c ∈ (0, 1/2)` such that for every `ε > 0`,
+`f c n ≤ n ^ ε` for arbitrarily large `n`
 (Fox and Loh, *On a problem of Erdős and Rothschild on edges in triangles*, Combinatorica 32
 (2012), 619–628; erdosproblems.com/80).
 

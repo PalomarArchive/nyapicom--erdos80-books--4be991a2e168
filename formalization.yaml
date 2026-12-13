@@ -4,10 +4,12 @@ version: "v0.4"
 project:
   name: "Dense graphs with every edge in a triangle need no large book (Erdős Problem 80, part i)"
   description: >-
-    A formal proof that no c in (0, 1/2) has f_c(n) > n^ε for some ε > 0 and
-    all large n, where f_c(n) is the largest book size forced on every graph
-    with n vertices, at least c n² edges and every edge in a triangle, stated
-    as erdos_80.parts.i in google-deepmind/formal-conjectures. The proof
+    A formal proof that there is a density c in (0, 1/2) such that for every
+    ε > 0, f_c(n) ≤ n^ε for arbitrarily large n. Here f_c(n) is the largest
+    book size forced on every graph
+    with n vertices, at least c n² edges and every edge in a triangle.
+    This is the negative answer stated as erdos_80.parts.i in
+    google-deepmind/formal-conjectures. The proof
     follows the construction of Fox and Loh (2012) with Alon's blow-up.
   authors:
     - "nyapicom"
@@ -33,9 +35,9 @@ sources:
       {0,…,2r−1}^d, which contain their sums, joined along pairs whose squared distance is near its mean. The
       Hoeffding bound is replaced by an exact second-moment count, the ball
       volume by a generating-function count of lattice points, and the
-      midpoint by the sum. Only the negation of the formal statement is
-      proved (c = 1/12, a fixed alphabet for each ε), not the paper's bound
-      n^{O(1/log log n)}.
+      midpoint by the sum. The proof establishes the negative answer in
+      Challenge.lean by taking c = 1/12 and choosing a fixed alphabet for
+      each ε, which refutes the universal polynomial lower-bound claim.
     author_endorsement: "not-contacted"
   - title: "Erdős Problem #80"
     type: "web page"
@@ -52,6 +54,13 @@ sources:
       FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Clique.lean) are
       repeated verbatim in Challenge.lean.
     license: "Apache-2.0"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: "builds-on"
+    note: >-
+      This development reuses the Lean statement erdos_80.parts.i and the five
+      definitions listed above, and supplies a proof of the statement.
 
 status:
   scope: >-
@@ -112,7 +121,7 @@ review:
 alignment:
   namespace: "Erdos80Books"
   statements:
-    - source: "Fox–Loh 2012, Theorem 1.1 with Remark 2: f_c(n) is not at least n^ε for any fixed ε > 0"
+    - source: "Fox–Loh 2012, Theorem 1.1 with Remark 2: at c = 1/12, for every ε > 0, f_c(n) ≤ n^ε for arbitrarily large n"
       lean: "Erdos80Books.erdos_80_parts_i"
       module: "Challenge"
       status: "proved"
